@@ -28,7 +28,7 @@ def center(var snap : JsonValue?; ident : string) : tuple<float; float> {
 def right_click(app : ImguiApp; pt : tuple<float; float>) {
     var ev : array<JsonValue?>
     ev |> click_at(0, pt, 250, 1)   // button 1 = right
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
 }
 

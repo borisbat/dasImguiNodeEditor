@@ -30,7 +30,7 @@ def title_point(var snap : JsonValue?; ident : string) : tuple<float; float> {
 def click_node(app : ImguiApp; pt : tuple<float; float>) {
     var ev : array<JsonValue?>
     ev |> click_at(0, pt, 250, 0)
-    post_command(app, "imgui_mouse_play", JV((events = ev)))
+    post_command(app, "imgui_mouse_play", JV((events <- ev)))
     wait_for_mouse_idle(app)
 }
 

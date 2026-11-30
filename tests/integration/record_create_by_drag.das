@@ -64,7 +64,7 @@ def main {
             JV((t_ms = 1650, kind = "button", button = 0, action = "release")),
             JV((t_ms = 1800, kind = "move", x = drop._0, y = drop._1))
         ]
-        post_command(app, "imgui_mouse_play", JV((events = events)))
+        post_command(app, "imgui_mouse_play", JV((events <- events)))
         wait_for_mouse_idle(app)
 
         // Hard self-verify: a drop in empty canvas MUST open the create menu (show_new_node_drag

@@ -321,7 +321,7 @@ def test_shader_graph(t : T?) {
             // then presses+releases there (one atomic timeline, no drag).
             var ev : array<JsonValue?>
             ev |> click_at(0, (900.0, 450.0), 150, 1)
-            post_command(d, "imgui_mouse_play", JV((events = ev)))
+            post_command(d, "imgui_mouse_play", JV((events <- ev)))
             wait_for_mouse_idle(d)
 
             // The right-click popup is re-showable — gate on actual paint, not stale registry
