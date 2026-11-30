@@ -65,7 +65,7 @@ def main {
             JV((t_ms = 1650, kind = "button", button = 0, action = "release")),
             JV((t_ms = 1800, kind = "move", x = in_c._0, y = in_c._1))
         ]
-        post_command(app, "imgui_mouse_play", JV((events = events)))
+        post_command(app, "imgui_mouse_play", JV((events <- events)))
         wait_for_mouse_idle(app)
 
         // Hard self-verify: the drag MUST commit the link, or the recording aborts at teardown.

@@ -58,7 +58,7 @@ def test_create_by_drag(t : T?) {
             JV((t_ms = 1650, kind = "button", button = 0,   action = "release")),
             JV((t_ms = 1800, kind = "move",   x = dropx,    y = dropy))
         ]
-        post_command(d, "imgui_mouse_play", JV((events = events)))
+        post_command(d, "imgui_mouse_play", JV((events <- events)))
         wait_for_mouse_idle(d)
 
         // The release into empty canvas fires show_new_node_drag -> opens the menu.

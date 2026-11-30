@@ -70,7 +70,7 @@ def main {
         wait_for_mouse_idle(app)
         var ev : array<JsonValue?>
         ev |> click_at(0, sel_pt, 250, 0)
-        post_command(app, "imgui_mouse_play", JV((events = ev)))
+        post_command(app, "imgui_mouse_play", JV((events <- ev)))
         wait_for_mouse_idle(app)
         // Hard self-verify: the click MUST select B.
         record_check_value(app, T_B, "selected", true)

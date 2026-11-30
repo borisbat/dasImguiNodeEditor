@@ -37,7 +37,7 @@ def test_delete_and_select(t : T?) {
         let title_y = (b?["y"] ?? 0.0f) + 10.0f
         var ev : array<JsonValue?>
         ev |> click_at(0, (title_x, title_y), 200, 0)
-        post_command(d, "imgui_mouse_play", JV((events = ev)))
+        post_command(d, "imgui_mouse_play", JV((events <- ev)))
         wait_for_mouse_idle(d)
         let selected = wait_until_sec(d, 6.0f) $(var sn) {
             return find_widget(sn, "{canvas}/node_2")?["payload"]?["selected"] ?? false

@@ -55,7 +55,7 @@ def test_connect_drag(t : T?) {
             JV((t_ms = 1650, kind = "button", button = 0,   action = "release")),
             JV((t_ms = 1800, kind = "move",   x = in_c._0,  y = in_c._1))
         ]
-        post_command(d, "imgui_mouse_play", JV((events = events)))   // drains over wall-clock; subject applies synth IO each frame
+        post_command(d, "imgui_mouse_play", JV((events <- events)))   // drains over wall-clock; subject applies synth IO each frame
 
         // The link should commit once the drag releases over the input pin.
         var snapL = ne_wait_widget(s, "link_100", 10.0f)

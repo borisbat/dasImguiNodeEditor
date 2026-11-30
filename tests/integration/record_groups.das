@@ -52,7 +52,7 @@ def do_drag(app : ImguiApp; from, to : tuple<float; float>) {
         JV((t_ms = 1650, kind = "button", button = 0, action = "release")),
         JV((t_ms = 1800, kind = "move", x = to._0, y = to._1))
     ]
-    post_command(app, "imgui_mouse_play", JV((events = events)))
+    post_command(app, "imgui_mouse_play", JV((events <- events)))
     wait_for_mouse_idle(app)
 }
 
